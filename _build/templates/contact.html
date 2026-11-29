@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon %}
+{% block content %}
+<section class="page-title"><div class="container">
+  <h1>Contact &amp; tips</h1>
+  <p>Got a story, a correction, a debate idea or a business enquiry? Send it here.</p>
+</div></section>
+<section class="section">
+  <div class="container cols-2" style="align-items:start">
+    <div class="panel">
+      <form id="contact-form" data-contact data-endpoint="{{ forms.contact_endpoint }}" data-key="{{ forms.web3forms_key }}" data-email="{{ contact.email }}" novalidate>
+        <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="c-topic">Topic</label>
+          <select id="c-topic" name="topic">
+            <option value="tip">News tip</option>
+            <option value="debate">Debate topic suggestion</option>
+            <option value="correction">Correction request</option>
+            <option value="business">Advertising / partnership</option>
+            <option value="general" selected>General</option>
+          </select></div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Leave empty <input name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit">Send message</button>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:20px">
+        <h3>Reach us directly</h3>
+        {% if contact.email %}<p>Email: <a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>{% endif %}
+        <p><a href="{{ social.x_url }}" target="_blank" rel="noopener">@{{ social.x_handle }} on X</a> (DMs welcome)<br>
+        <a href="{{ social.youtube_url }}" target="_blank" rel="noopener">TruthGrid on YouTube</a></p>
+        {% if social.instagram_url %}<p><a href="{{ social.instagram_url }}" target="_blank" rel="noopener">Instagram</a></p>{% endif %}
+        {% if social.telegram_url %}<p><a href="{{ social.telegram_url }}" target="_blank" rel="noopener">Telegram</a></p>{% endif %}
+      </div>
+      <div class="panel">
+        <h3>Sending a tip?</h3>
+        <p>Share what you know, where it happened and any proof you have (links, photos, documents). Tell us if you want your name kept out of it. Please don't send anything that could put you at risk over an unsecured channel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,98 @@
+"""All site settings in one place. Edit this file, then rebuild with `python _build/build.py`.
+
+Anything left empty ("") is treated as "not configured yet": the related feature either
+hides itself or shows a friendly fallback. Search this file for TODO to see what is missing.
+"""
+
+SITE = {
+    "name": "TruthGrid",
+    "legal_name": "TruthGrid Media",
+    "tagline": "Unbiased news. Real debates. A voice for the common man.",
+    "description": (
+        "TruthGrid is an independent media outlet built for speed, impact and truth. "
+        "Short-form news, debates and a voice for the common man. #NoBiasNews"
+    ),
+    "url": "https://truthgrid.github.io",  # no trailing slash; change if a custom domain is added
+    "lang": "en",
+    "locale": "en_IN",
+    "hashtags": ["#NoBiasNews", "#BreakingBias"],
+    "founder": {
+        "name": "Faiz",  # TODO: add full name if you want it shown
+        "title": "Founder",
+        "x_handle": "FaizUnscripted",
+    },
+}
+
+SOCIAL = {
+    "youtube_channel_id": "UCcyWigP26YirT9cU1a_2rlA",
+    "youtube_url": "https://www.youtube.com/@Truth_Grid",
+    "x_handle": "TruthGrid",
+    "x_url": "https://x.com/TruthGrid",
+    # TODO: add any of these if they exist (leave "" to hide)
+    "instagram_url": "",
+    "facebook_url": "",
+    "telegram_url": "",
+    "whatsapp_channel_url": "",
+}
+
+# Contact details. TODO: add a public email (leave "" to hide).
+CONTACT = {
+    "email": "",
+}
+
+# Forms. The site is static, so forms post to a third-party service.
+# TODO: pick one and paste its endpoint here.
+#   contact_endpoint:    Formspree ("https://formspree.io/f/xxxx") or Web3Forms ("https://api.web3forms.com/submit")
+#   web3forms_key:       only for Web3Forms
+#   newsletter_endpoint: Buttondown ("https://buttondown.com/api/emails/embed-subscribe/<username>") or similar
+FORMS = {
+    "contact_endpoint": "",
+    "web3forms_key": "",
+    "newsletter_endpoint": "",
+}
+
+# Support / donate. TODO: fill in whichever you use (leave "" to hide).
+DONATE = {
+    "upi_id": "",  # e.g. name@bank ; shows a "Pay by UPI" button for phones
+    "upi_name": "TruthGrid",
+    "buymeacoffee_url": "",
+    "paypal_url": "",
+    "other_url": "",  # Razorpay / Patreon / Ko-fi page etc.
+    "youtube_join_url": "",  # channel membership link, if enabled
+}
+
+# Ads. TODO: after Google AdSense approves the site, add the publisher id (ca-pub-XXXXXXXXXXXXXXXX)
+# and the ad-unit slot ids. Until then no ad code is loaded and no empty boxes are shown.
+ADS = {
+    "adsense_client": "",
+    "slot_home": "",
+    "slot_article": "",
+    "slot_sidebar": "",
+}
+
+# Optional privacy-friendly analytics (e.g. Plausible domain, "truthgrid.github.io"). Empty = off.
+ANALYTICS = {
+    "plausible_domain": "",
+}
+
+NAV = [
+    ("Home", "/"),
+    ("Videos", "/videos/"),
+    ("News", "/news/"),
+    ("Debates", "/debates/"),
+    ("About", "/about/"),
+    ("Contact", "/contact/"),
+]
+
+# Article categories. The slug is used in URLs and in each article's front matter.
+CATEGORIES = {
+    "world": "World",
+    "india": "India",
+    "politics": "Politics",
+    "explainers": "Explainers",
+    "debates": "Debates",
+    "updates": "TruthGrid Updates",
+}
+
+# Videos whose title contains one of these words appear on the Debates page.
+DEBATE_KEYWORDS = ["debate", "vs", "face-off", "faceoff", "panel"]

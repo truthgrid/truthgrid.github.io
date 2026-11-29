@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-title"><div class="container"><h1>Privacy &amp; terms</h1><p>Last updated {{ today_fmt }}.</p></div></section>
+<section class="section"><div class="narrow"><div class="prose">
+  <h2>Privacy</h2>
+  <p>{{ site.legal_name }} ("TruthGrid", "we") runs this website. We keep data collection to a minimum.</p>
+  <ul>
+    <li><strong>Forms.</strong> If you use the contact or newsletter forms, we receive the details you submit (such as name, email and message) and use them only to reply to you or send the newsletter. You can ask us to delete your data at any time.</li>
+    <li><strong>Videos.</strong> Videos play through YouTube's privacy-enhanced mode. YouTube may set cookies once you press play. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</li>
+    {% if ads.adsense_client %}<li><strong>Advertising.</strong> We use Google AdSense to show ads. Google and its partners may use cookies to serve ads based on your visits to this and other sites. You can manage this in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ad Settings</a>.</li>{% endif %}
+    {% if analytics.plausible_domain %}<li><strong>Analytics.</strong> We use Plausible, which does not use cookies or collect personal data.</li>{% endif %}
+    <li><strong>Theme preference.</strong> Your light/dark choice is saved in your browser's local storage on your device only.</li>
+  </ul>
+  <h2>Terms and disclaimers</h2>
+  <ul>
+    <li>Our content is for information and discussion. Opinions voiced in debates and comments belong to the people who express them.</li>
+    <li>We work to be accurate. If we get something wrong, <a href="/contact/">tell us</a> and we will review and correct it.</li>
+    <li>Content on this site, including the TruthGrid name and logo, belongs to {{ site.legal_name }}. Please don't republish it without permission. Short quotes with a link back are welcome.</li>
+    <li>External links are provided for convenience. We are not responsible for the content of other sites.</li>
+  </ul>
+  <h2>Contact</h2>
+  <p>Questions about this page? Use the <a href="/contact/">contact page</a>.</p>
+</div></div></section>
+{% endblock %}

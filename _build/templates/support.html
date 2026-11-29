@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon %}
+{% block content %}
+<section class="page-title"><div class="container">
+  <h1>Support TruthGrid</h1>
+  <p>We stay independent because our audience backs us. Every contribution helps us report faster and reach further.</p>
+</div></section>
+<section class="section">
+  <div class="narrow">
+    {% set any = donate.upi_id or donate.buymeacoffee_url or donate.paypal_url or donate.other_url or donate.youtube_join_url %}
+    {% if any %}
+    <div class="cols-2">
+      {% if donate.upi_id %}
+      <div class="panel"><h3>Pay by UPI</h3>
+        <p>GPay, PhonePe, Paytm or any UPI app.<br><strong>UPI ID: {{ donate.upi_id }}</strong></p>
+        <label for="amt">Amount (₹, optional)</label>
+        <input id="amt" type="number" min="1" inputmode="numeric" placeholder="e.g. 100" style="margin-bottom:12px">
+        <a class="btn" id="upi-link" href="upi://pay?pa={{ donate.upi_id | urlencode }}&pn={{ donate.upi_name | urlencode }}&cu=INR" data-base="upi://pay?pa={{ donate.upi_id | urlencode }}&pn={{ donate.upi_name | urlencode }}&cu=INR">Open UPI app</a>
+        <p class="byline" style="margin-top:10px">Works on phones. On a computer, pay from your phone using the UPI ID above.</p>
+      </div>
+      {% endif %}
+      {% if donate.youtube_join_url %}<div class="panel"><h3>Join on YouTube</h3><p>Become a channel member.</p><a class="btn" href="{{ donate.youtube_join_url }}" target="_blank" rel="noopener">Join</a></div>{% endif %}
+      {% if donate.buymeacoffee_url %}<div class="panel"><h3>Buy us a coffee</h3><p>One-time or monthly support.</p><a class="btn" href="{{ donate.buymeacoffee_url }}" target="_blank" rel="noopener">Support</a></div>{% endif %}
+      {% if donate.paypal_url %}<div class="panel"><h3>PayPal</h3><p>Contribute from anywhere in the world.</p><a class="btn" href="{{ donate.paypal_url }}" target="_blank" rel="noopener">Donate with PayPal</a></div>{% endif %}
+      {% if donate.other_url %}<div class="panel"><h3>Donate online</h3><p>Cards, net banking and more.</p><a class="btn" href="{{ donate.other_url }}" target="_blank" rel="noopener">Donate</a></div>{% endif %}
+    </div>
+    {% else %}
+    <div class="empty"><strong>Support options are coming soon</strong>In the meantime, the best help is free: subscribe on <a href="{{ social.youtube_url }}?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a>, follow <a href="{{ social.x_url }}" target="_blank" rel="noopener">@{{ social.x_handle }}</a>, and share our videos.</div>
+    {% endif %}
+    <div class="prose" style="margin-top:34px">
+      <h2>Other ways to help</h2>
+      <ul>
+        <li>Subscribe and turn on notifications on YouTube.</li>
+        <li>Share our videos and stories with friends and family.</li>
+        <li>Send us tips and topics through the <a href="/contact/">contact page</a>.</li>
+      </ul>
+      <p class="byline">Contributions are voluntary support for our work and are not a purchase of editorial influence.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

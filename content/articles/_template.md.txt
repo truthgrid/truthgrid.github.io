@@ -1,0 +1,14 @@
+---
+# Copy this file to content/articles/<url-slug>.md and edit it. Files starting with _ are ignored.
+# date format: YYYY-MM-DD
+# category: world | india | politics | explainers | debates | updates
+# Optional keys: tags: [a, b]   draft: true (hides it)   notice: highlighted note   video: <YouTube video ID>
+title: Your headline here
+date: 2026-01-31
+category: world
+summary: One or two sentences shown on cards and in search results.
+author: TruthGrid Desk
+---
+
+Write the article in Markdown. Use ## for sub-headings, **bold**, *italic*,
+[links](https://example.com), lists, and > quotes.

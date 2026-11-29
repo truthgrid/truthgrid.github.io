@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, newsletter %}
+{% block content %}
+<section class="page-title"><div class="container">
+  <h1>About TruthGrid</h1>
+  <p>{{ site.tagline }}</p>
+</div></section>
+<section class="section">
+  <div class="narrow">
+    <div class="prose">
+      <p><strong>TruthGrid</strong> is an independent media outlet built for speed, impact and truth. We deliver short-form news that cuts through the noise and propaganda, and we host debates where every side gets heard.</p>
+      <p>We started with a simple belief: people deserve news without a slant, and ordinary citizens deserve a place where their concerns are taken seriously. That is what <em>a voice for the common man</em> means to us.</p>
+      <h2>What we do</h2>
+      <ul>
+        <li><strong>Short-form news.</strong> Fast, clear explainers on the stories that matter, on YouTube and X.</li>
+        <li><strong>Debates.</strong> Opposing views, side by side, so you can decide for yourself.</li>
+        <li><strong>Reports and analysis.</strong> Written stories on this website, with context and sources.</li>
+      </ul>
+      <h2>What we stand for</h2>
+    </div>
+    <div class="cols-3" style="margin:6px 0 30px">
+      <div class="panel"><div class="stat">01</div><h3>Speed</h3><p>We move quickly so you hear it first, and we correct fast when we are wrong.</p></div>
+      <div class="panel"><div class="stat">02</div><h3>Impact</h3><p>We pick stories that affect real lives, not just what trends for a day.</p></div>
+      <div class="panel"><div class="stat">03</div><h3>Truth</h3><p>Facts over framing. We aim for no bias, and we show our work.</p></div>
+    </div>
+    <div class="prose"><h2>Founder</h2></div>
+    <div class="author-box">
+      <img src="/static/img/logo-96.png" width="56" height="56" alt="">
+      <div>
+        <strong>{{ site.founder.name }}</strong>, {{ site.founder.title }}<br>
+        <a href="https://x.com/{{ site.founder.x_handle }}" target="_blank" rel="noopener">@{{ site.founder.x_handle }} on X</a>
+      </div>
+    </div>
+    <div class="prose">
+      <h2>Work with us</h2>
+      <p>Send a news tip, suggest a debate topic, request a correction, or talk about partnerships on the <a href="/contact/">contact page</a>. If you value independent news, you can also <a href="/support/">support TruthGrid</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:0"><div class="container">{{ newsletter('about') }}</div></section>
+{% endblock %}

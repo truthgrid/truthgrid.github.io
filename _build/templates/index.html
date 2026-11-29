@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, video_card, article_card, ad, newsletter %}
+{% block head %}
+<script type="application/ld+json">{{ org_jsonld | safe }}</script>
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow">Independent · Fast · Fearless</span>
+      <h1>Unbiased news. Real debates. A voice for the <em>common man.</em></h1>
+      <p class="lead">TruthGrid is an independent media outlet built for speed, impact and truth. Short-form news that cuts through the noise and propaganda.</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ social.youtube_url }}?sub_confirmation=1" target="_blank" rel="noopener">{{ icon('youtube') }} Subscribe on YouTube</a>
+        <a class="btn btn-ghost" href="{{ social.x_url }}" target="_blank" rel="noopener">{{ icon('x') }} Follow on X</a>
+      </div>
+      <div class="hero-tags">{% for h in site.hashtags %}<span class="tag">{{ h }}</span>{% endfor %}</div>
+    </div>
+    <div class="hero-feature">
+      {% if videos %}
+        <span class="label">Latest drop</span>
+        {{ video_card(videos[0]) }}
+      {% else %}
+        <img class="hero-badge" src="/static/img/logo-512.png" width="300" height="300" alt="TruthGrid logo">
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% if videos %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>Latest videos</h2><a class="more" href="/videos/">All videos →</a></div>
+    <div class="vrow">
+      {% for v in videos[1:11] %}{{ video_card(v) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<div class="container">{{ ad(ads.slot_home) }}</div>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head"><h2>From the newsroom</h2><a class="more" href="/news/">All stories →</a></div>
+    {% if articles %}
+      <div class="agrid">{% for a in articles[:6] %}{{ article_card(a) }}{% endfor %}</div>
+    {% else %}
+      <div class="empty"><strong>Stories are on the way</strong>Follow us on YouTube and X for the latest.</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">{{ newsletter('home') }}</div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container cols-2">
+    <a class="panel follow-card" href="{{ social.youtube_url }}" target="_blank" rel="noopener">
+      {{ icon('youtube') }}<div><strong>TruthGrid on YouTube</strong><span>Daily short-form news and debates.</span></div>
+    </a>
+    <a class="panel follow-card" href="{{ social.x_url }}" target="_blank" rel="noopener">
+      {{ icon('x') }}<div><strong>@{{ social.x_handle }} on X</strong><span>Breaking updates and conversations.</span></div>
+    </a>
+  </div>
+</section>
+{% endblock %}

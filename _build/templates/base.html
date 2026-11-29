@@ -1,0 +1,130 @@
+{% from 'macros.html' import icon %}
+<!doctype html>
+<html lang="{{ site.lang }}" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page_title %}{{ page_title }} | {{ site.name }}{% else %}{{ site.name }} | {{ site.tagline }}{% endif %}</title>
+  <meta name="description" content="{{ page_description or site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ path }}">
+  <meta name="theme-color" content="#0a0a0a">
+  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:type" content="{{ og_type or 'website' }}">
+  <meta property="og:title" content="{{ page_title or site.name }}">
+  <meta property="og:description" content="{{ page_description or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ path }}">
+  <meta property="og:image" content="{{ site.url }}/static/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@{{ social.x_handle }}">
+  <link rel="icon" href="/static/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/static/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }} articles" href="/feed.xml">
+  <link rel="preload" href="/static/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/playfair-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('tg-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="stylesheet" href="/static/css/style.css?v={{ v_css }}">
+  {% if ads.adsense_client %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ ads.adsense_client }}" crossorigin="anonymous"></script>{% endif %}
+  {% if analytics.plausible_domain %}<script defer data-domain="{{ analytics.plausible_domain }}" src="https://plausible.io/js/script.js"></script>{% endif %}
+  {% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="{{ site.name }} home">
+      <img src="/static/img/logo-96.png" width="44" height="44" alt="">
+      <span class="wordmark">TRUTH<span>GRID</span></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      {% for label, href in nav %}
+      <a href="{{ href }}"{% if (href == '/' and path == '/') or (href != '/' and path.startswith(href)) %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search">{{ icon('search') }}</button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle light and dark theme">
+        <span class="sun">{{ icon('sun') }}</span><span class="moon">{{ icon('moon') }}</span>
+      </button>
+      <a class="btn btn-sm hide-sm" href="{{ social.youtube_url }}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Menu">{{ icon('menu') }}</button>
+    </div>
+  </div>
+</header>
+
+{% block ticker %}{% if videos %}
+<div class="ticker" aria-label="Latest from TruthGrid">
+  <div class="container ticker-inner">
+    <span class="ticker-label">LATEST</span>
+    <div class="ticker-track"><div class="ticker-move">
+      {% for v in videos[:8] %}<a href="{{ v.url }}" target="_blank" rel="noopener">{{ v.title }}</a>{% endfor %}
+      {% for v in videos[:8] %}<a href="{{ v.url }}" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">{{ v.title }}</a>{% endfor %}
+    </div></div>
+  </div>
+</div>
+{% endif %}{% endblock %}
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><img src="/static/img/logo-96.png" width="44" height="44" alt=""><span class="wordmark">TRUTH<span>GRID</span></span></a>
+        <p>{{ site.description }}</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          {% for label, href in nav %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}
+          <li><a href="/support/">Support us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="{{ social.youtube_url }}" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="{{ social.x_url }}" target="_blank" rel="noopener">X (Twitter)</a></li>
+          {% if social.instagram_url %}<li><a href="{{ social.instagram_url }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+          {% if social.facebook_url %}<li><a href="{{ social.facebook_url }}" target="_blank" rel="noopener">Facebook</a></li>{% endif %}
+          {% if social.telegram_url %}<li><a href="{{ social.telegram_url }}" target="_blank" rel="noopener">Telegram</a></li>{% endif %}
+          {% if social.whatsapp_channel_url %}<li><a href="{{ social.whatsapp_channel_url }}" target="_blank" rel="noopener">WhatsApp</a></li>{% endif %}
+          <li><a href="/feed.xml">RSS feed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact &amp; tips</a></li>
+          <li><a href="/privacy/">Privacy &amp; terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ year }} {{ site.legal_name }}. All rights reserved.</span>
+      <span>{{ site.hashtags | join('  ') }}</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="player-dialog" id="player" aria-label="Video player">
+  <button class="icon-btn dialog-close" type="button" data-dialog-close aria-label="Close">{{ icon('close') }}</button>
+  <div class="player-frame" id="player-frame"></div>
+  <div class="player-foot"><span id="player-title"></span><a id="player-yt" href="#" target="_blank" rel="noopener">Open on YouTube</a></div>
+</dialog>
+
+<dialog class="search-dialog" id="search" aria-label="Search">
+  <label class="sr-only" for="search-input">Search articles and videos</label>
+  <input id="search-input" type="search" placeholder="Search articles and videos…" autocomplete="off">
+  <ul class="search-results" id="search-results"></ul>
+  <p class="byline" style="margin:12px 0 0">Press Esc to close.</p>
+</dialog>
+
+<script src="/static/js/site.js?v={{ v_js }}" defer></script>
+</body>
+</html>

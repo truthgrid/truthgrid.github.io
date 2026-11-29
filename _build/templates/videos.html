@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, video_card, ad %}
+{% block content %}
+<section class="page-title"><div class="container">
+  <h1>Videos</h1>
+  <p>The latest from our YouTube channel. Tap any video to watch it right here.</p>
+</div></section>
+<section class="section">
+  <div class="container">
+    {% if not videos %}
+      <div class="empty"><strong>Videos will appear here</strong>Watch everything on <a href="{{ social.youtube_url }}" target="_blank" rel="noopener">our YouTube channel</a>.</div>
+    {% else %}
+      {% set shorts = videos | selectattr('short') | list %}
+      {% set longs = videos | rejectattr('short') | list %}
+      {% if shorts %}
+        <div class="sub-head">Shorts</div>
+        <div class="vgrid">{% for v in shorts %}{{ video_card(v) }}{% endfor %}</div>
+      {% endif %}
+      {{ ad(ads.slot_home) }}
+      {% if longs %}
+        <div class="sub-head" style="margin-top:36px">Full videos</div>
+        <div class="vgrid wide">{% for v in longs %}{{ video_card(v) }}{% endfor %}</div>
+      {% endif %}
+      <p style="text-align:center;margin-top:36px"><a class="btn btn-ghost" href="{{ social.youtube_url }}/videos" target="_blank" rel="noopener">{{ icon('youtube') }} See the full archive on YouTube</a></p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, article_card, ad %}
+{% block content %}
+<section class="page-title"><div class="container">
+  <h1>News</h1>
+  <p>Reports, explainers and analysis from the TruthGrid newsroom.</p>
+</div></section>
+<section class="section">
+  <div class="container">
+    {% if articles %}
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        {% for slug, name in used_categories %}<button class="filter" type="button" data-filter="{{ slug }}" aria-pressed="false">{{ name }}</button>{% endfor %}
+      </div>
+      <div class="agrid" id="article-list" style="margin-top:20px">{% for a in articles %}{{ article_card(a) }}{% endfor %}</div>
+      <div class="empty" id="no-match" hidden><strong>Nothing here yet</strong>Try another category.</div>
+      {{ ad(ads.slot_home) }}
+    {% else %}
+      <div class="empty"><strong>Stories are on the way</strong>Follow us on <a href="{{ social.youtube_url }}" target="_blank" rel="noopener">YouTube</a> and <a href="{{ social.x_url }}" target="_blank" rel="noopener">X</a> for the latest.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

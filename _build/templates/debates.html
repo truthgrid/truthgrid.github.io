@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, video_card, article_card, ad %}
+{% block content %}
+<section class="page-title"><div class="container">
+  <h1>Debates</h1>
+  <p>Two sides, no spin. Real arguments on the issues that matter to the common man.</p>
+</div></section>
+<section class="section">
+  <div class="container">
+    {% if debate_videos %}
+      <div class="sub-head">Watch</div>
+      <div class="vgrid">{% for v in debate_videos %}{{ video_card(v) }}{% endfor %}</div>
+    {% endif %}
+    {% if debate_articles %}
+      <div class="sub-head" style="margin-top:36px">Read</div>
+      <div class="agrid">{% for a in debate_articles %}{{ article_card(a) }}{% endfor %}</div>
+    {% endif %}
+    {% if not debate_videos and not debate_articles %}
+      <div class="empty"><strong>Debates are coming soon</strong>Subscribe on <a href="{{ social.youtube_url }}?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a> and follow <a href="{{ social.x_url }}" target="_blank" rel="noopener">@{{ social.x_handle }}</a> so you don't miss the first one.</div>
+    {% endif %}
+    {{ ad(ads.slot_home) }}
+    <div class="band" style="margin-top:40px">
+      <h2>Have a topic you want debated?</h2>
+      <p>Tell us what the people should be talking about. The best suggestions become episodes.</p>
+      <a class="btn" href="/contact/?topic=debate">Suggest a debate topic</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
