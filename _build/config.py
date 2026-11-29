@@ -17,7 +17,7 @@ SITE = {
     "locale": "en_IN",
     "hashtags": ["#NoBiasNews", "#BreakingBias"],
     "founder": {
-        "name": "Faiz",  # TODO: add full name if you want it shown
+        "name": "Syed Faizaan",
         "title": "Founder",
         "x_handle": "FaizUnscripted",
     },
@@ -28,16 +28,17 @@ SOCIAL = {
     "youtube_url": "https://www.youtube.com/@Truth_Grid",
     "x_handle": "TruthGrid",
     "x_url": "https://x.com/TruthGrid",
-    # TODO: add any of these if they exist (leave "" to hide)
-    "instagram_url": "",
-    "facebook_url": "",
+    "instagram_url": "https://www.instagram.com/truth_grid",
+    "facebook_url": "https://www.facebook.com/share/1CthpfkXiL/",
+    # Not used (leave "" to hide)
     "telegram_url": "",
     "whatsapp_channel_url": "",
 }
 
-# Contact details. TODO: add a public email (leave "" to hide).
+# Public contact details. "email" receives the contact-form fallback (mailto) and is shown first.
 CONTACT = {
-    "email": "",
+    "email": "Truthgrid1@gmail.com",
+    "founder_email": "faizaanunscripted@gmail.com",
 }
 
 # Forms. The site is static, so forms post to a third-party service.
@@ -53,7 +54,7 @@ FORMS = {
 
 # Support / donate. TODO: fill in whichever you use (leave "" to hide).
 DONATE = {
-    "upi_id": "",  # e.g. name@bank ; shows a "Pay by UPI" button for phones
+    "upi_id": "8861660968@ybl",  # shows a "Pay by UPI" button for phones
     "upi_name": "TruthGrid",
     "buymeacoffee_url": "",
     "paypal_url": "",

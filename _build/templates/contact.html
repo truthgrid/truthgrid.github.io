@@ -28,10 +28,12 @@
     <div>
       <div class="panel" style="margin-bottom:20px">
         <h3>Reach us directly</h3>
-        {% if contact.email %}<p>Email: <a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>{% endif %}
+        {% if contact.email %}<p>General &amp; tips: <a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>{% endif %}
+        {% if contact.founder_email %}<p>Founder ({{ site.founder.name }}): <a href="mailto:{{ contact.founder_email }}">{{ contact.founder_email }}</a></p>{% endif %}
         <p><a href="{{ social.x_url }}" target="_blank" rel="noopener">@{{ social.x_handle }} on X</a> (DMs welcome)<br>
-        <a href="{{ social.youtube_url }}" target="_blank" rel="noopener">TruthGrid on YouTube</a></p>
-        {% if social.instagram_url %}<p><a href="{{ social.instagram_url }}" target="_blank" rel="noopener">Instagram</a></p>{% endif %}
+        <a href="{{ social.youtube_url }}" target="_blank" rel="noopener">TruthGrid on YouTube</a>
+        {% if social.instagram_url %}<br><a href="{{ social.instagram_url }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+        {% if social.facebook_url %}<br><a href="{{ social.facebook_url }}" target="_blank" rel="noopener">Facebook</a>{% endif %}</p>
         {% if social.telegram_url %}<p><a href="{{ social.telegram_url }}" target="_blank" rel="noopener">Telegram</a></p>{% endif %}
       </div>
       <div class="panel">

@@ -56,13 +56,19 @@
 </section>
 
 <section class="section" style="padding-top:0">
-  <div class="container cols-2">
+  <div class="container follow-grid">
     <a class="panel follow-card" href="{{ social.youtube_url }}" target="_blank" rel="noopener">
-      {{ icon('youtube') }}<div><strong>TruthGrid on YouTube</strong><span>Daily short-form news and debates.</span></div>
+      {{ icon('youtube') }}<div><strong>YouTube</strong><span>Daily short-form news and debates.</span></div>
     </a>
     <a class="panel follow-card" href="{{ social.x_url }}" target="_blank" rel="noopener">
       {{ icon('x') }}<div><strong>@{{ social.x_handle }} on X</strong><span>Breaking updates and conversations.</span></div>
     </a>
+    {% if social.instagram_url %}<a class="panel follow-card" href="{{ social.instagram_url }}" target="_blank" rel="noopener">
+      {{ icon('instagram') }}<div><strong>Instagram</strong><span>Reels, stories and updates.</span></div>
+    </a>{% endif %}
+    {% if social.facebook_url %}<a class="panel follow-card" href="{{ social.facebook_url }}" target="_blank" rel="noopener">
+      {{ icon('facebook') }}<div><strong>Facebook</strong><span>Join the conversation.</span></div>
+    </a>{% endif %}
   </div>
 </section>
 {% endblock %}

@@ -20,6 +20,6 @@ We started on YouTube and X with one aim: **news without a slant**, delivered fa
 
 TruthGrid exists for the common man, so your voice matters here. [Send us a tip](/contact/?topic=tip), [suggest a debate topic](/contact/?topic=debate), or sign up for the newsletter below to get the briefing in your inbox.
 
-Follow us on [YouTube](https://www.youtube.com/@Truth_Grid) and [X](https://x.com/TruthGrid), and share the stories that matter.
+Follow us on [YouTube](https://www.youtube.com/@Truth_Grid), [X](https://x.com/TruthGrid), [Instagram](https://www.instagram.com/truth_grid) and [Facebook](https://www.facebook.com/share/1CthpfkXiL/), and share the stories that matter.
 
 \#NoBiasNews \#BreakingBias
