@@ -175,9 +175,27 @@
           .then(function (r) { if (!r.ok) throw new Error(); contact.reset(); setMsg(contact, 'Thank you. Your message has been sent.', true); })
           .catch(function () { setMsg(contact, 'Sorry, the message could not be sent. Please try again or reach us on X.', false); });
       } else if (email) {
-        var body = 'Name: ' + f.name.value.trim() + '\nEmail: ' + f.email.value.trim() + '\n\n' + f.message.value.trim();
-        location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('TruthGrid website: ' + topicLabel) + '&body=' + encodeURIComponent(body);
-        setMsg(contact, 'Opening your email app…', true);
+        // No form service connected: open a Gmail compose window with everything pre-filled.
+        var subject = 'TruthGrid website: ' + topicLabel;
+        var text = f.message.value.trim();
+        var make = function (t) {
+          return 'Name: ' + f.name.value.trim() + '\nEmail: ' + f.email.value.trim() + '\nTopic: ' + topicLabel + '\n\n' + t;
+        };
+        var gmail = function (t) {
+          return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(email) +
+            '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(make(t));
+        };
+        while (gmail(text).length > 7500 && text.length > 100) text = text.slice(0, Math.floor(text.length * 0.9));
+        var url = gmail(text);
+        var win = window.open(url, '_blank', 'noopener');
+        if (!win) location.href = url; // popup blocked: continue in this tab
+        var m = $('.form-msg', contact);
+        m.className = 'form-msg ok';
+        m.textContent = 'Gmail is opening in a new tab with your message filled in. Just press Send there. ';
+        var alt = document.createElement('a');
+        alt.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(make(text));
+        alt.textContent = 'Not using Gmail? Open in your email app.';
+        m.appendChild(alt);
       } else {
         setMsg(contact, 'The contact form is not connected yet. Please message us on X (@TruthGrid) for now.', false);
       }
