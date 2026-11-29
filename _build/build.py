@@ -32,6 +32,7 @@ DIST = ROOT / "dist"
 CONTENT = ROOT / "content" / "articles"
 STATIC = ROOT / "static"
 DATA = ROOT / "data" / "videos.json"
+FOUNDER_DATA = ROOT / "data" / "founder_videos.json"
 MAX_VIDEOS = 60
 
 NS = {
@@ -64,8 +65,8 @@ def file_hash(p: Path) -> str:
 
 
 # ---------------------------------------------------------------- videos
-def fetch_feed() -> list[dict]:
-    url = f"https://www.youtube.com/feeds/videos.xml?channel_id={C.SOCIAL['youtube_channel_id']}"
+def fetch_feed(channel_id: str) -> list[dict]:
+    url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
     req = urllib.request.Request(url, headers={"User-Agent": "TruthGridSiteBuilder/1.0"})
     try:  # python.org builds on macOS ship without root certificates; certifi fixes that
         import certifi
@@ -89,20 +90,20 @@ def fetch_feed() -> list[dict]:
     return out
 
 
-def load_videos(offline: bool) -> list[dict]:
-    cached = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else []
+def load_videos(offline: bool, channel_id: str, data: Path) -> list[dict]:
+    cached = json.loads(data.read_text(encoding="utf-8")) if data.exists() else []
     fresh = []
     if not offline:
         try:
-            fresh = fetch_feed()
+            fresh = fetch_feed(channel_id)
             print(f"  fetched {len(fresh)} videos from YouTube")
         except Exception as exc:  # network or parse failure must not break the build
             print(f"  WARNING: could not fetch YouTube feed ({exc}); using cache of {len(cached)} videos")
     merged = {v["id"]: v for v in cached}
     merged.update({v["id"]: v for v in fresh})  # fresh data wins (titles can be edited)
     vids = sorted(merged.values(), key=lambda v: v["published"], reverse=True)[:MAX_VIDEOS]
-    DATA.parent.mkdir(exist_ok=True)
-    DATA.write_text(json.dumps(vids, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    data.parent.mkdir(exist_ok=True)
+    data.write_text(json.dumps(vids, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for v in vids:
         v["thumb"] = f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg"
         v["date_fmt"] = fmt_date(parse_iso(v["published"]))
@@ -177,9 +178,10 @@ def load_articles() -> list[dict]:
 def main() -> None:
     offline = "--offline" in sys.argv
     print("Building TruthGrid site")
-    videos = load_videos(offline)
+    videos = load_videos(offline, C.SOCIAL["youtube_channel_id"], DATA)
+    founder_videos = load_videos(offline, C.SITE["founder"]["youtube_channel_id"], FOUNDER_DATA)
     articles = load_articles()
-    print(f"  {len(videos)} videos, {len(articles)} articles")
+    print(f"  {len(videos)} videos, {len(founder_videos)} founder videos, {len(articles)} articles")
 
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -195,7 +197,8 @@ def main() -> None:
         "@context": "https://schema.org", "@type": "NewsMediaOrganization", "name": C.SITE["name"],
         "legalName": C.SITE["legal_name"], "url": C.SITE["url"], "logo": f"{C.SITE['url']}/static/img/logo-512.png",
         "description": C.SITE["description"], "sameAs": same_as,
-        "founder": {"@type": "Person", "name": C.SITE["founder"]["name"]},
+        "founder": {"@type": "Person", "name": C.SITE["founder"]["name"], "alternateName": C.SITE["founder"]["brand"],
+                    "sameAs": [C.SITE["founder"]["x_url"], C.SITE["founder"]["youtube_url"], C.SITE["founder"]["instagram_url"]]},
     }, ensure_ascii=False)
 
     env = Environment(loader=FileSystemLoader(BUILD / "templates"), autoescape=select_autoescape(["html"]))
@@ -203,7 +206,7 @@ def main() -> None:
         site=C.SITE, social=C.SOCIAL, contact=C.CONTACT, forms=C.FORMS, donate=C.DONATE, ads=C.ADS,
         analytics=C.ANALYTICS, nav=C.NAV, categories=C.CATEGORIES, year=date.today().year,
         v_css=file_hash(STATIC / "css" / "style.css"), v_js=file_hash(STATIC / "js" / "site.js"),
-        videos=videos, today_fmt=fmt_date(date.today()),
+        videos=videos, founder_videos=founder_videos, today_fmt=fmt_date(date.today()),
     )
 
     def render(tpl: str, path: str, out: str | None = None, **ctx) -> None:
@@ -232,6 +235,7 @@ def main() -> None:
     # search index
     idx = [{"k": "Article", "t": a["title"], "s": a["summary"], "u": a["url"]} for a in articles]
     idx += [{"k": "Short" if v["short"] else "Video", "t": v["title"], "s": v["desc"][:160], "u": v["url"]} for v in videos]
+    idx += [{"k": "Faizaan", "t": v["title"], "s": v["desc"][:160], "u": v["url"]} for v in founder_videos]
     write("/search-index.json", json.dumps(idx, ensure_ascii=False))
 
     # sitemap, robots, feed

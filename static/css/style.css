@@ -154,6 +154,7 @@ p { margin: 0 0 1em; }
 /* ---------- Video cards ---------- */
 .vrow { display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 16px; scroll-snap-type: x proximity; scrollbar-color: var(--gold) transparent; scrollbar-width: thin; }
 .vrow .vcard { flex: none; height: 380px; scroll-snap-align: start; }
+.vrow .vcard.wide { height: 250px; }
 .vgrid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
 .vgrid.wide { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .vcard {
@@ -307,6 +308,14 @@ dialog::backdrop { background: rgba(0, 0, 0, .78); backdrop-filter: blur(3px); }
   .section { padding: 40px 0; }
   .band { padding: 26px 20px; }
   .vrow .vcard { height: 330px; }
+  .vrow .vcard.wide { height: 190px; }
   .footer-grid { grid-template-columns: 1fr; }
   .brand .wordmark { font-size: 1.3rem; }
 }
+
+/* ---------- Founder ---------- */
+.founder-card { display: flex; gap: 22px; align-items: flex-start; }
+.founder-card > img { flex: none; border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--line-soft); object-fit: cover; }
+.founder-card p { margin-bottom: .7em; }
+.founder-links { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 520px) { .founder-card { flex-direction: column; } }

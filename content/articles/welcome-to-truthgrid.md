@@ -8,7 +8,7 @@ author: TruthGrid Desk
 
 TruthGrid is an independent media outlet built for speed, impact and truth.
 
-We started on YouTube and X with one aim: **news without a slant**, delivered fast and in plain language. Our short-form videos cut through noise and propaganda, and our debates put opposing views side by side so you can make up your own mind.
+TruthGrid was founded by Syed Faizaan, host of Faizaan Unscripted. We started on YouTube and X with one aim: **news without a slant**, delivered fast and in plain language. Our short-form videos cut through noise and propaganda, and our debates put opposing views side by side so you can make up your own mind.
 
 ## What you will find here
 

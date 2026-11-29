@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'macros.html' import icon, video_card, ad %}
+{% from 'macros.html' import icon, video_card, ad, founder_links %}
 {% block content %}
 <section class="page-title"><div class="container">
   <h1>Videos</h1>
@@ -22,6 +22,11 @@
         <div class="vgrid wide">{% for v in longs %}{{ video_card(v) }}{% endfor %}</div>
       {% endif %}
       <p style="text-align:center;margin-top:36px"><a class="btn btn-ghost" href="{{ social.youtube_url }}/videos" target="_blank" rel="noopener">{{ icon('youtube') }} See the full archive on YouTube</a></p>
+    {% endif %}
+    {% if founder_videos %}
+      <div class="sub-head" style="margin-top:44px">From the founder: {{ site.founder.brand }}</div>
+      <div class="vrow">{% for v in founder_videos %}{{ video_card(v) }}{% endfor %}</div>
+      <p>{{ founder_links() }}</p>
     {% endif %}
   </div>
 </section>

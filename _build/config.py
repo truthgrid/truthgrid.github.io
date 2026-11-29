@@ -19,7 +19,17 @@ SITE = {
     "founder": {
         "name": "Syed Faizaan",
         "title": "Founder",
+        "brand": "Faizaan Unscripted",  # his personal channel / show
+        "bio": (
+            "Host of Faizaan Unscripted and founder of TruthGrid. He takes the most complicated issues in "
+            "politics, history and geopolitics and breaks them down into short, simple videos."
+        ),
+        "tagline": "You either know the truth, or you get played.",
         "x_handle": "FaizUnscripted",
+        "x_url": "https://x.com/FaizUnscripted",
+        "youtube_url": "https://www.youtube.com/@FaizaanUnscripted",
+        "youtube_channel_id": "UCJVQ99Nd9DkZxOvZgf6BKEA",
+        "instagram_url": "https://www.instagram.com/faizaanUnscripted",
     },
 }
 
@@ -56,7 +66,7 @@ FORMS = {
 DONATE = {
     "upi_id": "8861660968@ybl",  # shows a "Pay by UPI" button for phones
     "upi_name": "TruthGrid",
-    "buymeacoffee_url": "",
+    "buymeacoffee_url": "https://buymeacoffee.com/truthgrid",  # from @FaizUnscripted's X bio
     "paypal_url": "",
     "other_url": "",  # Razorpay / Patreon / Ko-fi page etc.
     "youtube_join_url": "",  # channel membership link, if enabled

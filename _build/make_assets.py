@@ -87,7 +87,22 @@ def og_image(logo: Image.Image) -> None:
     img.save(OUT / "og-image.jpg", quality=90, optimize=True)
 
 
+def founder_photo() -> None:
+    """Circular founder portrait from his channel photo (_src/founder-youtube.jpg)."""
+    src = ROOT / "_src" / "founder-youtube.jpg"
+    if not src.exists():
+        return
+    img = Image.open(src).convert("RGB")
+    img = img.crop((90, 30, 810, 750)).resize((320, 320), Image.LANCZOS)  # centre on the face
+    mask = Image.new("L", img.size, 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, 319, 319), fill=255)
+    out = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    out.paste(img, (0, 0), mask)
+    out.save(OUT / "founder.png", optimize=True)
+
+
 if __name__ == "__main__":
+    founder_photo()
     logo = save_logos()
     og_image(logo)
     print("assets written to", OUT)

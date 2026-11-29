@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'macros.html' import icon, newsletter %}
+{% from 'macros.html' import icon, newsletter, video_card, founder_links %}
 {% block content %}
 <section class="page-title"><div class="container">
   <h1>About TruthGrid</h1>
@@ -23,12 +23,15 @@
       <div class="panel"><div class="stat">02</div><h3>Impact</h3><p>We pick stories that affect real lives, not just what trends for a day.</p></div>
       <div class="panel"><div class="stat">03</div><h3>Truth</h3><p>Facts over framing. We aim for no bias, and we show our work.</p></div>
     </div>
-    <div class="prose"><h2>Founder</h2></div>
-    <div class="author-box">
-      <img src="/static/img/logo-96.png" width="56" height="56" alt="">
+    <div class="prose" id="founder"><h2>Founder</h2></div>
+    <div class="panel founder-card">
+      <img src="/static/img/founder.png" width="120" height="120" alt="{{ site.founder.name }}" loading="lazy">
       <div>
-        <strong>{{ site.founder.name }}</strong>, {{ site.founder.title }}<br>
-        <a href="https://x.com/{{ site.founder.x_handle }}" target="_blank" rel="noopener">@{{ site.founder.x_handle }} on X</a>
+        <h3 style="margin-bottom:2px">{{ site.founder.name }}</h3>
+        <div class="byline" style="margin-bottom:10px">{{ site.founder.title }} of {{ site.name }} · Host of <em>{{ site.founder.brand }}</em></div>
+        <p>{{ site.founder.bio }}</p>
+        <p style="font-family:var(--serif);font-style:italic;color:var(--text)">“{{ site.founder.tagline }}”</p>
+        {{ founder_links() }}
       </div>
     </div>
     <div class="prose">
@@ -37,5 +40,13 @@
     </div>
   </div>
 </section>
-<section class="section" style="padding-top:0"><div class="container">{{ newsletter('about') }}</div></section>
+{% if founder_videos %}
+<section class="section alt">
+  <div class="container">
+    <div class="section-head"><h2>From {{ site.founder.brand }}</h2><a class="more" href="{{ site.founder.youtube_url }}" target="_blank" rel="noopener">Visit channel →</a></div>
+    <div class="vrow">{% for v in founder_videos[:10] %}{{ video_card(v) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+<section class="section"><div class="container">{{ newsletter('about') }}</div></section>
 {% endblock %}

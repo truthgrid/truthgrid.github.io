@@ -54,3 +54,12 @@
   <p class="form-msg" role="status" aria-live="polite"></p>
 </div>
 {%- endmacro %}
+
+{% macro founder_links(small=true) -%}
+{% set f = site.founder %}
+<span class="founder-links">
+  <a class="btn btn-ghost{% if small %} btn-sm{% endif %}" href="{{ f.x_url }}" target="_blank" rel="noopener">{{ icon('x') }} @{{ f.x_handle }}</a>
+  <a class="btn btn-ghost{% if small %} btn-sm{% endif %}" href="{{ f.youtube_url }}" target="_blank" rel="noopener">{{ icon('youtube') }} YouTube</a>
+  <a class="btn btn-ghost{% if small %} btn-sm{% endif %}" href="{{ f.instagram_url }}" target="_blank" rel="noopener">{{ icon('instagram') }} Instagram</a>
+</span>
+{%- endmacro %}

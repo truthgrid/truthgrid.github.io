@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'macros.html' import icon, video_card, article_card, ad, newsletter %}
+{% from 'macros.html' import icon, video_card, article_card, ad, newsletter, founder_links %}
 {% block head %}
 <script type="application/ld+json">{{ org_jsonld | safe }}</script>
 {% endblock %}
@@ -48,6 +48,21 @@
     {% else %}
       <div class="empty"><strong>Stories are on the way</strong>Follow us on YouTube and X for the latest.</div>
     {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="panel founder-card" style="margin-bottom:26px">
+      <img src="/static/img/founder.png" width="96" height="96" alt="{{ site.founder.name }}" loading="lazy">
+      <div>
+        <span class="chip">Founder · {{ site.founder.brand }}</span>
+        <h3 style="margin:4px 0 6px">{{ site.founder.name }}</h3>
+        <p style="margin-bottom:12px">{{ site.founder.bio }}</p>
+        {{ founder_links() }}
+      </div>
+    </div>
+    {% if founder_videos %}<div class="sub-head">Latest from {{ site.founder.brand }}</div><div class="vrow">{% for v in founder_videos[:10] %}{{ video_card(v) }}{% endfor %}</div>{% endif %}
   </div>
 </section>
 
