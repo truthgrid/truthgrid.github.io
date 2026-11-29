@@ -319,3 +319,4 @@ dialog::backdrop { background: rgba(0, 0, 0, .78); backdrop-filter: blur(3px); }
 .founder-card p { margin-bottom: .7em; }
 .founder-links { display: inline-flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 520px) { .founder-card { flex-direction: column; } }
+.follow-card .chip { display: block; margin-bottom: 4px; line-height: 1.4; }

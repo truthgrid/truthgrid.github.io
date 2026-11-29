@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'macros.html' import icon, video_card, ad, founder_links %}
+{% from 'macros.html' import icon, video_card, ad, founder_links, explore_topics %}
 {% block content %}
 <section class="page-title"><div class="container">
   <h1>Videos</h1>
@@ -30,4 +30,5 @@
     {% endif %}
   </div>
 </section>
+<section class="section alt"><div class="container">{{ explore_topics() }}</div></section>
 {% endblock %}

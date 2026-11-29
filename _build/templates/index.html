@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'macros.html' import icon, video_card, article_card, ad, newsletter, founder_links %}
+{% from 'macros.html' import icon, video_card, article_card, ad, newsletter, founder_links, explore_topics %}
 {% block head %}
 <script type="application/ld+json">{{ org_jsonld | safe }}</script>
 {% endblock %}
@@ -64,6 +64,10 @@
     </div>
     {% if founder_videos %}<div class="sub-head">Latest from {{ site.founder.brand }}</div><div class="vrow">{% for v in founder_videos[:10] %}{{ video_card(v) }}{% endfor %}</div>{% endif %}
   </div>
+</section>
+
+<section class="section alt">
+  <div class="container">{{ explore_topics() }}</div>
 </section>
 
 <section class="section">

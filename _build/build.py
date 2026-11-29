@@ -204,7 +204,7 @@ def main() -> None:
     env = Environment(loader=FileSystemLoader(BUILD / "templates"), autoescape=select_autoescape(["html"]))
     env.globals.update(
         site=C.SITE, social=C.SOCIAL, contact=C.CONTACT, forms=C.FORMS, donate=C.DONATE, ads=C.ADS,
-        analytics=C.ANALYTICS, nav=C.NAV, categories=C.CATEGORIES, year=date.today().year,
+        analytics=C.ANALYTICS, nav=C.NAV, explore=C.EXPLORE, categories=C.CATEGORIES, year=date.today().year,
         v_css=file_hash(STATIC / "css" / "style.css"), v_js=file_hash(STATIC / "js" / "site.js"),
         videos=videos, founder_videos=founder_videos, today_fmt=fmt_date(date.today()),
     )

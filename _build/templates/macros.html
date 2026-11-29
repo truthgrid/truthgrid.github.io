@@ -63,3 +63,17 @@
   <a class="btn btn-ghost{% if small %} btn-sm{% endif %}" href="{{ f.instagram_url }}" target="_blank" rel="noopener">{{ icon('instagram') }} Instagram</a>
 </span>
 {%- endmacro %}
+
+{% macro explore_topics() -%}
+<div class="section-head"><h2>Explore different topics</h2></div>
+<div class="follow-grid">
+  {% for c in explore %}
+  <a class="panel follow-card" href="{{ c.url }}" target="_blank" rel="noopener">
+    {{ icon('youtube') }}<div><span class="chip">{{ c.topic }}</span><strong>{{ c.name }}</strong><span>{{ c.text }}</span></div>
+  </a>
+  {% endfor %}
+  <a class="panel follow-card" href="/news/">
+    {{ icon('play') }}<div><span class="chip">News &amp; debates</span><strong>TruthGrid</strong><span>Unbiased short-form news, debates and reports.</span></div>
+  </a>
+</div>
+{%- endmacro %}

@@ -86,6 +86,22 @@ ANALYTICS = {
     "plausible_domain": "",
 }
 
+# "Explore different topics" cards: the founder's channels.
+EXPLORE = [
+    {
+        "name": "Faizaan Unscripted",
+        "topic": "Politics, history & geopolitics",
+        "text": "Complicated issues broken down into short, simple videos.",
+        "url": "https://www.youtube.com/@FaizaanUnscripted",
+    },
+    {
+        "name": "Faizaan Trade Talks",
+        "topic": "Global trade, supply chains & AI",
+        "text": "The world of trade, supply chains and AI explained in short, easy videos. Free knowledge, no courses.",
+        "url": "https://www.youtube.com/@FaizaanTradeTalks",
+    },
+]
+
 NAV = [
     ("Home", "/"),
     ("Videos", "/videos/"),
